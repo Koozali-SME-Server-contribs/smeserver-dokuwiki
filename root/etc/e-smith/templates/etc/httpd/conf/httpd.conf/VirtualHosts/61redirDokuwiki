@@ -1,0 +1,15 @@
+{
+my $sslport = $modSSL{'TCPPort'} || '443';
+my $alias = $dokuwiki{'AliasOnPrimary'} || 'enabled';
+my $requiressl = $dokuwiki{'RequireSSL'} || 'yes';
+
+if (($port ne $sslport) && ($requiressl =~ m/^(enabled|yes|on|1|login)$/i) && ($alias ne 'disabled')){
+
+    ## Redirect Web Address to Secure Address
+    $OUT .= "    RewriteEngine on\n";
+    $OUT .= "    RewriteCond %{QUERY_STRING} do=login\n" if ($requiressl eq 'login');
+    $OUT .= "    RewriteRule ^/dokuwiki(/.*|\$) https://%{HTTP_HOST}/dokuwiki\$1 \[L,R\]\n";
+
+}
+}
+
