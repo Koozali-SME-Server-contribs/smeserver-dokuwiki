@@ -3,19 +3,19 @@
 Summary: sme server integration of dokuwiki
 Name: smeserver-dokuwiki
 Version: 0.3.0
-Release: 6%{?dist}
+Release: 7%{?dist}
 License: GNU GPL
 URL: http://www.splitbrain.org/projects/dokuwiki
 Group: SMEserver/addon
 Source: %{name}-%{version}.tar.xz
 
 BuildArchitectures: noarch
-BuildRequires: e-smith-devtools
+BuildRequires: smeserver-devtools
 BuildRoot: /var/tmp/%{name}-%{version}
-Requires: e-smith-base >= 5.8.0
+Requires: smeserver-base >= 5.8.0
 Requires: dokuwiki
 Requires: smeserver-webapps-common
-Requires: e-smith-apache >= 2.6.0-19
+Requires: smeserver-apache >= 2.6.0-19
 Requires: smeserver-php >= 3.0.0-43
 
 
@@ -26,6 +26,9 @@ smserver integration of dokuwiki
 DokuWiki is a simple to use Wiki aimed at the documentation needs of a small company
 
 %changelog
+* Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 0.3.0-7.sme
+- Fix e-smith references in smeserver-dokuwiki [SME: 12732]
+
 * Sat Sep 07 2024 cvs2git.sh aka Brian Read <brianr@koozali.org> 0.3.0-6.sme
 - Roll up patches and move to git repo [SME: 12338]
 
