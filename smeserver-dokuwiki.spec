@@ -1,9 +1,7 @@
-%define phpversion 74
-
 Summary: sme server integration of dokuwiki
 Name: smeserver-dokuwiki
 Version: 0.3.0
-Release: 7%{?dist}
+Release: 8%{?dist}
 License: GNU GPL
 URL: http://www.splitbrain.org/projects/dokuwiki
 Group: SMEserver/addon
@@ -26,6 +24,9 @@ smserver integration of dokuwiki
 DokuWiki is a simple to use Wiki aimed at the documentation needs of a small company
 
 %changelog
+* Thu Apr 23 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 0.3.0-8.sme
+- Enable PHP version choice via 'dokuwiki PHPVersion' [SME: 13515]
+
 * Sun Sep 08 2024 fix-e-smith-pkg.sh by Trevor Batley <trevor@batley.id.au> 0.3.0-7.sme
 - Fix e-smith references in smeserver-dokuwiki [SME: 12732]
 
@@ -98,7 +99,6 @@ DokuWiki is a simple to use Wiki aimed at the documentation needs of a small com
 
 %build
 perl ./createlinks
-find root/ -type f | xargs grep -l __PHP_VERSION__ | xargs sed -i -e "s/__PHP_VERSION__/%{phpversion}/g"
 %{__mkdir_p} root/var/log/php/dokuwiki
 %{__mkdir_p} root/var/lib/php/dokuwiki/{tmp,session,opcache}
 

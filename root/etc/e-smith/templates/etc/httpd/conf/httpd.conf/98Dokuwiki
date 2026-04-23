@@ -11,6 +11,7 @@ if (($dokuwiki{'status'} || 'disabled') eq 'enabled'){
         'SSLRequireSSL on':'# SSL is not enforced';
     my $maxsize = $dokuwiki{'MaxUploadSize'} || '200';
     $maxsize .= 'M' unless ($maxsize =~ m/M$/);
+    my $phpVer = $dokuwiki{'PHPVersion'} || '74';
     my $php =<<_EOF;
 
     AddType application/x-httpd-php .php
@@ -29,7 +30,7 @@ _EOF
         $php =<<_EOF;
 
     <FilesMatch \\.php\$>
-        SetHandler "proxy:unix:/var/run/php-fpm/php74-dokuwiki.sock|fcgi://localhost"
+        SetHandler "proxy:unix:/var/run/php-fpm/php$PHPVer-dokuwiki.sock|fcgi://localhost"
     </FilesMatch>
 _EOF
     }

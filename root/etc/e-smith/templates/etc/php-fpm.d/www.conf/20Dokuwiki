@@ -1,6 +1,7 @@
 {
+my $phpversion = $dokuwiki {'PHPVersion'} || '74';
 
-if ($PHP_VERSION eq '__PHP_VERSION__'){
+if ($PHP_VERSION eq $phpversion ){
   if (($dokuwiki{'status'} || 'disabled') eq 'enabled'){
     my $max_upload_size = ($dokuwiki{MaxUploadSize} || '20') . 'M';
     my $id = 'dokuwiki';
