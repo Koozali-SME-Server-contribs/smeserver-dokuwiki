@@ -7,6 +7,9 @@ safe_symlink("/etc/e-smith/templates-default/template-end-php", "root/etc/e-smit
 
 templates2events("/etc/dokuwiki/local.protected.php", qw(webapps-update bootstrap-console-save smeserver-dokuwiki-update));
 
+event_link("webhosting-php-expand", "smeserver-dokuwiki-update", "05");
+event_link("webhosting-php-adjust", "smeserver-dokuwiki-update", "90");
+
 use esmith::Build::Backup qw(:all);
 backup_includes("smeserver-dokuwiki", qw(
 /etc/dokuwiki/acl.auth.php

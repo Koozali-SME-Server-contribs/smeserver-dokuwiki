@@ -1,3 +1,4 @@
+%define phpversion 74
 Summary: sme server integration of dokuwiki
 Name: smeserver-dokuwiki
 Version: 0.3.0
