@@ -11,7 +11,7 @@ if (($dokuwiki{'status'} || 'disabled') eq 'enabled'){
         'SSLRequireSSL on':'# SSL is not enforced';
     my $maxsize = $dokuwiki{'MaxUploadSize'} || '200';
     $maxsize .= 'M' unless ($maxsize =~ m/M$/);
-    my $phpVer = $dokuwiki{'PHPVersion'} || '74';
+    my $phpVer = $dokuwiki{'PHPVersion'} || '__PHP_VERSION__';
     my $php =<<_EOF;
 
     AddType application/x-httpd-php .php

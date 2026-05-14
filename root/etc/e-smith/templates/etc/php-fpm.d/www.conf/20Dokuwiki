@@ -1,5 +1,5 @@
 {
-my $phpversion = $dokuwiki {'PHPVersion'} || '74';
+my $phpversion = $dokuwiki {'PHPVersion'} || '__PHP_VERSION__';
 
 if ($PHP_VERSION eq $phpversion ){
   if (($dokuwiki{'status'} || 'disabled') eq 'enabled'){
@@ -33,7 +33,7 @@ php_admin_value[memory_limit] = 128M
 php_admin_value[max_execution_time] = 60
 php_admin_value[post_max_size] = $max_upload_size
 php_admin_value[upload_max_filesize] = $max_upload_size
-php_admin_value[disable_functions] = system, show_source, symlink, exec, dl, shell_exec, passthru, phpinfo, escapeshellarg, escapeshellcmd
+php_admin_value[disable_functions] = system, show_source, exec, dl, shell_exec, passthru, phpinfo, escapeshellarg, escapeshellcmd
 php_admin_value[open_basedir] = /usr/share/dokuwiki:/var/lib/dokuwiki:/etc/dokuwiki:/dev/urandom
 php_admin_flag[allow_url_fopen] = on
 php_admin_flag[file_upload] = on

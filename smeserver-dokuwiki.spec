@@ -1,7 +1,7 @@
 Summary: sme server integration of dokuwiki
 Name: smeserver-dokuwiki
 Version: 0.3.0
-Release: 8%{?dist}
+Release: 9%{?dist}
 License: GNU GPL
 URL: http://www.splitbrain.org/projects/dokuwiki
 Group: SMEserver/addon
@@ -24,6 +24,10 @@ smserver integration of dokuwiki
 DokuWiki is a simple to use Wiki aimed at the documentation needs of a small company
 
 %changelog
+* Wed May 13 2026 Jean-Philippe Pialasse <jpp@koozali.org> 0.3.0-9.sme
+- allow symlink [SME: 13515]
+- readd use of __PHP_VERSION__
+
 * Thu Apr 23 2026 John Crisp <jcrisp@safeandsoundit.co.uk> 0.3.0-8.sme
 - Enable PHP version choice via 'dokuwiki PHPVersion' [SME: 13515]
 
@@ -99,6 +103,7 @@ DokuWiki is a simple to use Wiki aimed at the documentation needs of a small com
 
 %build
 perl ./createlinks
+find root/ -type f | xargs grep -l __PHP_VERSION__ | xargs sed -i -e "s/__PHP_VERSION__/%{phpversion}/g"
 %{__mkdir_p} root/var/log/php/dokuwiki
 %{__mkdir_p} root/var/lib/php/dokuwiki/{tmp,session,opcache}
 
